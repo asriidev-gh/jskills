@@ -16,20 +16,21 @@ import { SectionTitle } from "@/components/shared/SectionTitle";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { fadeInUp, slideInLeftReveal, slideInRight } from "@/lib/animations";
-import { getHeadCoach, contact } from "@/lib/clinic-data";
+import { getHeadCoach, getAssistantCoaches, contact } from "@/lib/clinic-data";
 import { PROGRAMS_SECTION_ID, scrollToSection } from "@/lib/scroll-navigation";
 
 export function FeaturedCoach() {
   const coach = getHeadCoach();
+  const assistants = getAssistantCoaches();
   const pathname = usePathname();
 
   return (
     <section id="coaches" className="scroll-mt-24 border-y border-white/10 bg-court-darker py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionTitle
-          label="Your Coach"
-          title="Meet Coach Edmar"
-          subtitle="JSkills is led by one dedicated trainer — personal attention, structured development, and coaching rooted in skill and character."
+          label="Your Coaches"
+          title="Meet the Coaches"
+          subtitle="JSkills is led by Coach Edmar and supported by a dedicated team — personal attention, structured development, and coaching rooted in skill and character."
           align="center"
         />
 
@@ -149,6 +150,51 @@ export function FeaturedCoach() {
           </motion.div>
         </div>
 
+        {/* Coaching team */}
+        {assistants.length > 0 && (
+          <div className="mt-16">
+            <h3 className="text-center text-xs font-bold uppercase tracking-widest text-accent-orange">
+              The Coaching Team
+            </h3>
+            <div className="mt-6 flex flex-wrap justify-center gap-6">
+              {assistants.map((c) => (
+                <motion.article
+                  key={c.id}
+                  variants={fadeInUp}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  className="w-full max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-court-card/60 backdrop-blur-xl transition-colors hover:border-accent-orange/30 sm:w-80"
+                >
+                  <div className="relative aspect-[4/5] bg-court-card">
+                    <Image
+                      src={c.image}
+                      alt={c.name}
+                      fill
+                      unoptimized
+                      className="object-cover object-top"
+                      sizes="(max-width: 640px) 100vw, 320px"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-court-dark/90 via-transparent to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-4">
+                      <p className="font-display text-xl font-black uppercase text-white">
+                        {c.name}
+                      </p>
+                      <p className="text-xs font-medium text-accent-orange">{c.role}</p>
+                    </div>
+                  </div>
+                  <div className="p-4 text-sm text-white/60">
+                    {c.bio && <p className="leading-relaxed">{c.bio}</p>}
+                    {c.experience && (
+                      <p className="mt-3 text-xs text-white/40">{c.experience}</p>
+                    )}
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Trust strip */}
         <motion.div
           variants={fadeInUp}
@@ -160,8 +206,8 @@ export function FeaturedCoach() {
           {[
             {
               icon: Users,
-              title: "1 Coach, Full Focus",
-              text: "Every player trains directly with Coach Edmar — no rotating staff.",
+              title: "Led by Coach Edmar",
+              text: "Every program is planned and overseen by Coach Edmar, with support from the team.",
             },
             {
               icon: Target,

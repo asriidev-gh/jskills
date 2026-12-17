@@ -9,15 +9,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
 import {
   getOneOnOnePackages,
   getProgramPackages,
   getPackageById,
   getPackagePriceLabel,
-  packages,
 } from "@/lib/clinic-data";
-import { formatPHP } from "@/lib/utils";
 import Image from "next/image";
 import { CreditCard, Smartphone, Banknote, Upload, X } from "lucide-react";
 import {
@@ -354,7 +351,6 @@ export function EnrollmentForm() {
               {allPackages.map((pkg) => (
                 <option key={pkg.id} value={pkg.id}>
                   {pkg.name}
-                  {pkg.price > 0 ? ` — ${formatPHP(pkg.price)}` : ` — ${pkg.priceLabel}`}
                 </option>
               ))}
             </Select>
@@ -482,18 +478,6 @@ export function EnrollmentForm() {
           </Button>
         </form>
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          {packages
-            .filter((p) => p.type === "1-on-1")
-            .map((p) => (
-              <Badge key={p.id} variant="outline" className="text-xs">
-                {p.name}: {formatPHP(p.price)}
-              </Badge>
-            ))}
-          <Badge variant="outline" className="text-xs">
-            Group: ₱3,900/mo
-          </Badge>
-        </div>
       </CardContent>
     </Card>
   );

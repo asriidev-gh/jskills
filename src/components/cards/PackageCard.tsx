@@ -5,7 +5,6 @@ import { Check, Clock, Calendar } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { formatPHP } from "@/lib/utils";
 import { EnrollLink } from "@/components/shared/EnrollLink";
 import type { TrainingPackage } from "@/types/clinic";
 import { scaleIn } from "@/lib/animations";
@@ -15,8 +14,6 @@ interface PackageCardProps {
 }
 
 export function PackageCard({ pkg }: PackageCardProps) {
-  const showPrice = pkg.price > 0;
-
   return (
     <motion.div variants={scaleIn} whileHover={{ y: -6 }} transition={{ duration: 0.3 }}>
       <Card
@@ -39,15 +36,8 @@ export function PackageCard({ pkg }: PackageCardProps) {
           )}
 
           <div className="mt-4">
-            {showPrice ? (
-              <p className="font-display text-3xl font-black text-accent-orange">
-                {pkg.priceLabel || formatPHP(pkg.price)}
-              </p>
-            ) : (
-              <p className="text-lg font-semibold text-white/80">{pkg.priceLabel}</p>
-            )}
             {pkg.sessions > 0 && (
-              <p className="mt-1 text-sm text-white/50">
+              <p className="text-lg font-semibold text-accent-orange">
                 {pkg.sessions} session{pkg.sessions > 1 ? "s" : ""}
                 {pkg.validity && ` · ${pkg.validity}`}
                 {pkg.period && ` · ${pkg.period}`}

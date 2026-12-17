@@ -9,6 +9,7 @@ export interface ClinicInfo {
 export interface Coach {
   id: string;
   name: string;
+  nickname?: string;
   role: string;
   image: string;
   experience: string;

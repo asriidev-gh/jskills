@@ -26,6 +26,9 @@ export const coaches = coachesData as Coach[];
 export function getHeadCoach(): Coach {
   return coaches[0];
 }
+export function getAssistantCoaches(): Coach[] {
+  return coaches.slice(1);
+}
 export const packages = packagesData as TrainingPackage[];
 export const locations = locationsData as Location[];
 export const weeklySchedule = weeklyScheduleData as ScheduleSlot[];

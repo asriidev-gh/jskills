@@ -15,5 +15,52 @@
       "Training locations: BGC Taguig, Greenhills & Quezon City",
       "All ages and skill levels welcome — no experience required"
     ]
+  },
+  {
+    "id": "paul",
+    "name": "Coach Paul Getty Geroza",
+    "nickname": "Paul / Ghetti",
+    "role": "Assistant Coach & Role Player · JSkills Team",
+    "image": "/images/coaches/paul_geroza.jpeg",
+    "experience": "Varsity player at Saint Bernadette College of Alabang; Team B at San Sebastian College–Recoletos.",
+    "specialty": [],
+    "bio": "Basketball has been Coach Paul's love since childhood. He didn't reach the PBA or NCAA, but was blessed with something greater — the privilege of spreading the Gospel and teaching the sport he loves."
+  },
+  {
+    "id": "aviv",
+    "name": "Aviv Ben-Avi",
+    "nickname": "Aviv",
+    "role": "Admin Assistant · JSkills Team",
+    "image": "/images/coaches/aviv.jpeg",
+    "experience": "",
+    "specialty": [],
+    "bio": "Former streetball player who now helps with the team's administrative work. A seeker Christian, mostly interested in the supernatural and the spirit realm."
+  },
+  {
+    "id": "grayan",
+    "name": "Grayan Mendoza",
+    "role": "JSkills Team",
+    "image": "/images/coaches/grayan_mendoza.jpg",
+    "experience": "",
+    "specialty": [],
+    "bio": "Bio coming soon."
+  },
+  {
+    "id": "hans",
+    "name": "Hans Tan",
+    "role": "JSkills Team",
+    "image": "/images/coaches/hans_tan.jpeg",
+    "experience": "",
+    "specialty": [],
+    "bio": "Bio coming soon."
+  },
+  {
+    "id": "jeff",
+    "name": "Jeff Gozon",
+    "role": "JSkills Team",
+    "image": "/images/coaches/jeff_gozon.jpeg",
+    "experience": "",
+    "specialty": [],
+    "bio": "Bio coming soon."
   }
 ]
