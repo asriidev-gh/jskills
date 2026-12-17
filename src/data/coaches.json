@@ -27,6 +27,16 @@
     "bio": "Basketball has been Coach Paul's love since childhood. He didn't reach the PBA or NCAA, but was blessed with something greater — the privilege of spreading the Gospel and teaching the sport he loves."
   },
   {
+    "id": "karim",
+    "name": "Abdoul Karim Kandé Dembele",
+    "nickname": "Karim",
+    "role": "Power Forward / Forward · JSkills Team",
+    "image": "/images/coaches/abdul_kareem.jpg",
+    "experience": "16 years of experience · Mali U16 National Team, 2021 African Championship runner-up · 2026 Festival Mall Hoops 3x3 Champion & MVP",
+    "specialty": ["Ball Handling", "Scoring", "Defense", "Explosiveness", "Leadership"],
+    "bio": "Raised in a sports-loving family with a father who coaches basketball, Karim has played 5x5 and 3x3 for 16 years. He represented Mali at the 2021 African Championship in Egypt, won seven straight 3x3 titles in Mali, and plays for the Las Piñas Cavaliers (MPBL Junior U21)."
+  },
+  {
     "id": "aviv",
     "name": "Aviv Ben-Avi",
     "nickname": "Aviv",
